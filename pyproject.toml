@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sam2-box-track"
+version = "0.1.0"
+description = "Give a video, a time range and boxes; SAM 2.1 propagates them into per-frame alpha masks (.npz, PNG sequence, matte MP4)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python>=4.5"]
+
+[project.optional-dependencies]
+sam2 = ["torch", "sam2"]
+dev = ["pytest", "matplotlib"]
+
+[project.scripts]
+sam2-box-track = "sam2_box_track.track:main"
+
+[tool.setuptools]
+packages = ["sam2_box_track"]

@@ -1,0 +1,31 @@
+{
+ "frames": 60,
+ "size": "1280x720",
+ "gpu_util_pct_and_vram_used_mib_before": "97, 11657",
+ "scenes": {
+  "moving": {
+   "jpeg": 0.17,
+   "init": 5.62,
+   "propagate": 10.31,
+   "propagate_fps": 5.82
+  },
+  "scaling": {
+   "jpeg": 0.18,
+   "init": 3.6,
+   "propagate": 14.45,
+   "propagate_fps": 4.15
+  },
+  "occlusion": {
+   "jpeg": 0.18,
+   "init": 2.6,
+   "propagate": 8.51,
+   "propagate_fps": 7.05
+  },
+  "two": {
+   "jpeg": 0.18,
+   "init": 3.99,
+   "propagate": 14.65,
+   "propagate_fps": 4.09
+  }
+ }
+}

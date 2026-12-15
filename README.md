@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Four synthetic clips with the ground-truth outline in green and the SAM 2.1 mask in orange; the occlusion clip loses its object" width="70%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: four synthetic clips at frame 20 with only the frame-0 box (white). Right: the same frames with the real SAM 2.1 masks (orange) against exact ground truth (green), taken from the committed `assets/demo.gif`. Made with `python analysis/before_after.py` (the SAM 2.1 weights were not re-run on this CPU-only machine).
+
 ## 🤔 Why
 
 For a title behind a person, an object passing in front of text or a cut-out, you need a clean per-frame alpha, not a keyframed rotoscope. SAM 2.1 does the hard part; this repo is the glue around it that I use in my own edits: cut a time range out of a video, put one box per object on the first frame, propagate forwards and backwards, merge the objects, fill interior holes, and write the result in a form an editor or compositor can read. It also ships a synthetic benchmark with exact ground truth, so you can see where the tracker holds and where it does not before trusting it on a shot.

@@ -25,6 +25,33 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Four synthetic clips with the ground-truth outline in green and the SAM 2.1 mask in orange; the occlusion clip loses its object" width="70%"></p>
 
+## 🙋 New here?
+
+In video editing, you often need to cut a person or object out of every frame, for example to put a title behind someone or let an object pass in front of text. Drawing that outline frame by frame by hand is called rotoscoping and takes hours. `sam2-box-track` lets you draw just a rectangle around the object in the first frame; an AI model called SAM 2.1 then follows the object through the whole clip and produces a "matte" for every frame, a black-and-white picture where white means "this is the object". It is for video editors and VFX artists. The headline "0.99 IoU" is a score from 0 to 1 for how well the AI's cut-out overlaps the true cut-out: 1.0 is a perfect match. It works almost perfectly on clean, simple objects and fails when something passes in front of the object, and this README shows that failure openly.
+
+### 📖 Words used here
+
+- **SAM 2 / SAM 2.1**: "Segment Anything Model 2", a free AI model from Meta that can outline any object in a picture or video.
+- **Box / prompt**: the rectangle you draw around the object to tell the AI what to follow. Here a box is given as fractions of the frame (0 to 1).
+- **Alpha / matte**: a picture in which each dot says how much of the object is there (0 to 1). Editors use it as a cut-out.
+- **Rotoscoping / compositing**: drawing outlines frame by frame by hand; combining several image layers into one.
+- **Mask**: a shape that marks which dots belong to the object.
+- **IoU (intersection over union)**: how much two shapes overlap, divided by the total area they cover together. 1.0 is identical, 0 means no overlap.
+- **Ground truth / synthetic clip**: the exactly known right answer, available because the test videos were drawn by code.
+- **Occlusion / occluder**: when something passes in front of the object and hides it.
+- **Propagate**: spread the object from the prompted frame forward and backward through the clip.
+- **Hole filling**: filling gaps inside the mask, for example a scarf the AI treated as a separate thing.
+- **Checkpoint / weights**: the file that holds the trained AI model. It is not included and must be downloaded.
+- **GPU / VRAM / CUDA / fp16 / device**: the graphics card, its memory, the technology that lets Python use it, a lower-precision way of calculating that is faster, and which processor does the work.
+- **PyTorch / torch**: the free Python library the AI model runs on.
+- **ffmpeg / H.264 / MP4 / PNG sequence**: a free video tool, a common video compression, a video file type, and a folder of numbered pictures.
+- **.npz / float16 / float32**: a file for saving number arrays, and two ways of storing decimal numbers (smaller or bigger).
+- **fps / MiB / GiB**: pictures per second, and sizes of data (a MiB is about a million bytes).
+- **Sensor noise / sigma**: random grain added to the test videos to imitate a camera; sigma is how strong it is.
+- **Median / warm-up**: the middle of several runs; a practice run that is not counted.
+- **CLI / env variable**: a program run by typing a command, and a setting stored by the system (here the checkpoint location).
+- **pip / pytest**: Python's installer and its automatic test runner.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -85,6 +112,8 @@ All numbers come from `python analysis/bench.py` (raw output: [analysis/results.
 | two | an ellipse and a triangle cross; two boxes, masks merged | 0.993 | 0.991 | 0.986 |
 
 IoU is computed on `alpha > 0.5` against the ground-truth mask. Boxes are the exact frame-0 bounding boxes, and each object also gets one positive point in the upper part of its box.
+
+**How to read the numbers.** IoU: 1.0 is a perfect match, above about 0.9 is a cut-out that most editors would accept without touching, and below about 0.5 means the mask is wrong enough to redo (the occlusion clip, 0.512 on average, is 0 from frame 41 on). The "worst frame" column matters as much as the mean, because one bad frame flickers in the final video. Frames per second: higher is faster, but the speed here was measured on a busy, shared graphics card, so it is a lower bound. VRAM: how much graphics-card memory is needed; about 0.7 GiB is small enough for most cards.
 
 <table><tr>
 <td width="50%"><img src="assets/iou_bars.png" alt="Fig. 1 mean IoU per clip at two resolutions"><br><sub><b>Fig. 1</b> Mean IoU per clip. Going from 640x360 to 1280x720 changes it by at most 0.007.</sub></td>

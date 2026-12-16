@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="상자를 넣으면 알파가 나와요. 합성 영상 4개 중 3개에서 IoU 0.99, 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="상자를 넣으면 알파가 나와요. 합성 영상 4개 중 3개에서 IoU 0.99, 실측." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇬🇧 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="합성 영상 4개의 프레임별 IoU. 3개는 1.0 근처, 가림 영상은 41프레임에 0으로 떨어져요" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="합성 영상 4개의 프레임별 IoU. 3개는 1.0 근처, 가림 영상은 41프레임에 0으로 떨어져요" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="초록 선이 정답, 주황색이 SAM 2.1 마스크예요. 가림 영상에서는 물체를 놓쳐요" width="70%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 20번째 프레임에 0번 프레임에서 그린 상자(흰색)만 있는 모습이에요. 오른쪽은 같은 프레임에 실제 SAM 2.1 마스크(주황)와 정답 윤곽(초록)을 얹은 것으로, 저장소의 `assets/demo.gif`에서 가져왔어요. `python analysis/before_after.py`로 만들었고, 이 PC는 CPU뿐이라 SAM 2.1 가중치는 다시 돌리지 않았어요.
 
@@ -87,11 +87,11 @@ alpha, fps = load_npz("out.npz")                              # CLI가 쓴 파�
 IoU는 `alpha > 0.5`와 정답 마스크로 계산했어요. 상자는 첫 프레임의 정확한 외접 상자이고, 물체마다 상자 위쪽 안에 양성 점도 하나 줘요.
 
 <table><tr>
-<td width="50%"><img src="assets/iou_bars.png" alt="그림 1 해상도별 평균 IoU"><br><sub><b>그림 1</b> 영상별 평균 IoU. 640x360에서 1280x720으로 바뀌어도 차이는 최대 0.007이에요.</sub></td>
-<td width="50%"><img src="assets/speed.png" alt="그림 2 영상당 시간과 fps"><br><sub><b>그림 2</b> 60프레임 영상당 시간(1280x720). 다른 프로그램이 쓰던 GPU에서 전파만 4.1~7.0 fps예요. 속도 주장이 아니라 하한이에요.</sub></td>
+<td width="50%"><img src="assets/iou_bars.ko.png" alt="그림 1 해상도별 평균 IoU"><br><sub><b>그림 1</b> 영상별 평균 IoU. 640x360에서 1280x720으로 바뀌어도 차이는 최대 0.007이에요.</sub></td>
+<td width="50%"><img src="assets/speed.ko.png" alt="그림 2 영상당 시간과 fps"><br><sub><b>그림 2</b> 60프레임 영상당 시간(1280x720). 다른 프로그램이 쓰던 GPU에서 전파만 4.1~7.0 fps예요. 속도 주장이 아니라 하한이에요.</sub></td>
 </tr><tr>
 <td><img src="assets/worst.png" alt="그림 3 영상별 최악 프레임"><br><sub><b>그림 3</b> 영상별 최악 프레임(초록 = 정답, 주황 = 마스크). 가림 영상에서는 물체가 다시 완전히 보이는데 마스크가 없어요.</sub></td>
-<td><img src="assets/results.png" alt="그림 4 프레임별 IoU"><br><sub><b>그림 4</b> 프레임별 IoU(1280x720). 가림 영상 IoU는 22프레임부터 떨어지기 시작해 41프레임부터 0이에요.</sub></td>
+<td><img src="assets/results.ko.png" alt="그림 4 프레임별 IoU"><br><sub><b>그림 4</b> 프레임별 IoU(1280x720). 가림 영상 IoU는 22프레임부터 떨어지기 시작해 41프레임부터 0이에요.</sub></td>
 </tr></table>
 
 숫자가 말하는 것을 꾸미지 않고 적으면 이래요.
